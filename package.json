@@ -1,0 +1,14 @@
+{
+  "name": "poster-reveal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Daily game: name the film from a poster that starts zoomed in and out of focus.",
+  "scripts": {
+    "start": "npx --yes serve -l 3000 .",
+    "test": "node --test test/*.test.mjs",
+    "stamp": "node scripts/stamp.mjs",
+    "fetch-posters": "node scripts/fetch-posters.mjs",
+    "build-puzzles": "node scripts/build-puzzles.mjs"
+  }
+}
