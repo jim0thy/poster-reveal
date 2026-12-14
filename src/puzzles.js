@@ -3,4 +3,33 @@
 //   poster: the textless TMDB poster to reveal
 //   focus:  where the camera starts, as [% across, % down]
 export const PUZZLES = [
+  {"n":1,"tmdb":11,"poster":"/iWEJuiNOlScWVxfNVyXiXf6lCiG.jpg","focus":[69,25]},
+  {"n":2,"tmdb":75656,"poster":"/zmDatHBysqCEdhdwkI3gqI2F2Xc.jpg","focus":[57,61]},
+  {"n":3,"tmdb":512195,"poster":"/6BuTZ8zhYkgmidIvDgkZmMTuvZs.jpg","focus":[67,25]},
+  {"n":4,"tmdb":454639,"poster":"/xYfAWmxHRZwU5RT1wVGoFI9DlIz.jpg","focus":[70,60]},
+  {"n":5,"tmdb":274,"poster":"/k5cFI8YcUTZaP0hwcmvQI0rYZdT.jpg","focus":[41,60]},
+  {"n":6,"tmdb":306819,"poster":"/lotLnHCZijZC22Ql4hx2HDSbuc2.jpg","focus":[52,51]},
+  {"n":7,"tmdb":80278,"poster":"/aZpl1qSPnDtxF8a1CVBLQVUUjZW.jpg","focus":[39,52]},
+  {"n":8,"tmdb":429617,"poster":"/aKUje0BYhOToSPYGme5gg2QR6p4.jpg","focus":[69,62]},
+  {"n":9,"tmdb":114150,"poster":"/vUn6m52GeXkPJBt76minG3s8M8m.jpg","focus":[71,48]},
+  {"n":10,"tmdb":83533,"poster":"/dVv28yL7kyeMK3sUTWVSKrZC6tV.jpg","focus":[33,37]},
+  {"n":11,"tmdb":807,"poster":"/ctthGIrHLXXAy893Qnvj3SXhhPz.jpg","focus":[50,24]},
+  {"n":12,"tmdb":278927,"poster":"/5AXmbdM9UI0tzftSsPqVnlMICIy.jpg","focus":[44,51]},
+  {"n":13,"tmdb":1579,"poster":"/juWbFvhVrghUYHfy4pI6FILL0a1.jpg","focus":[58,60]},
+  {"n":14,"tmdb":1084199,"poster":"/9K3hz1HoiXrvb1ylxAzgGF5tgPo.jpg","focus":[65,36]},
+  {"n":15,"tmdb":20352,"poster":"/tcMGED19cO3Ql2oeXcRDiybM1MS.jpg","focus":[47,61]},
+  {"n":16,"tmdb":1624,"poster":"/t8Hm8ScEgxPNVfeC2zmajb4lyol.jpg","focus":[50,49]},
+  {"n":17,"tmdb":44826,"poster":"/4hPQVI8cZMqejligV0rT19zsffQ.jpg","focus":[44,24]},
+  {"n":18,"tmdb":246655,"poster":"/bW6c52esOUz2HC7rRYtL9JNxMLn.jpg","focus":[47,28]},
+  {"n":19,"tmdb":1487,"poster":"/j1WEtM4mZdDqVKqvwFe41EovPe5.jpg","focus":[45,24]},
+  {"n":20,"tmdb":524,"poster":"/zFa5k1XomqXniHLJqL1AoLRQiLA.jpg","focus":[71,55]},
+  {"n":21,"tmdb":19908,"poster":"/9AHgJ8LR2Naw1ZLTkGfKREz5tsh.jpg","focus":[63,25]},
+  {"n":22,"tmdb":62211,"poster":"/5B3XLoloOlMJavu6vAf5Aqskujv.jpg","focus":[32,28]},
+  {"n":23,"tmdb":68726,"poster":"/n0l4EZISpQpVqtYw46DuFLYiDFv.jpg","focus":[62,24]},
+  {"n":24,"tmdb":348350,"poster":"/jcPNRi8NnZBmFTVtuTI5jXQwrXJ.jpg","focus":[40,53]},
+  {"n":25,"tmdb":286217,"poster":"/pupoA7X1Ve90LIQt01MKVNjcMNo.jpg","focus":[32,36]},
+  {"n":26,"tmdb":466272,"poster":"/xCsSce4T4MC7T4Trn18d94lSdxE.jpg","focus":[39,47]},
+  {"n":27,"tmdb":138832,"poster":"/zLUzZ1ncs542SzDX3Qr5zL9zR7m.jpg","focus":[51,61]},
+  {"n":28,"tmdb":390043,"poster":"/cnkrDm2o3KumbJW7LBs9dhLBoeQ.jpg","focus":[58,33]},
+  {"n":29,"tmdb":58574,"poster":"/9ZhMhfcQdT8U44Mm7p8VmwDKJI5.jpg","focus":[30,32]}
 ];
