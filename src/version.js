@@ -1,2 +1,2 @@
 // Written by scripts/stamp.mjs. Do not edit.
-export const VERSION = "12529a8344";
+export const VERSION = "b5af4257f9";

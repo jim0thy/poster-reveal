@@ -196,6 +196,7 @@ test("the release version is up to date (run `npm run stamp`)", async () => {
   const cur = await currentVersion();
   assert.equal(cur.html, v);
   assert.equal(cur.js, v);
+  assert.equal(cur.css, v);
 });
 
 test("six guesses, seven looks", () => {
