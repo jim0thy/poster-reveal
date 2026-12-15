@@ -31,5 +31,6 @@ export const PUZZLES = [
   {"n":26,"tmdb":466272,"poster":"/xCsSce4T4MC7T4Trn18d94lSdxE.jpg","focus":[39,47]},
   {"n":27,"tmdb":138832,"poster":"/zLUzZ1ncs542SzDX3Qr5zL9zR7m.jpg","focus":[51,61]},
   {"n":28,"tmdb":390043,"poster":"/cnkrDm2o3KumbJW7LBs9dhLBoeQ.jpg","focus":[58,33]},
-  {"n":29,"tmdb":58574,"poster":"/9ZhMhfcQdT8U44Mm7p8VmwDKJI5.jpg","focus":[30,32]}
+  {"n":29,"tmdb":58574,"poster":"/9ZhMhfcQdT8U44Mm7p8VmwDKJI5.jpg","focus":[30,32]},
+  {"n":30,"tmdb":50014,"poster":"/dt6vgmLInjW0wFDVbaCB0yEtHGe.jpg","focus":[44,26]}
 ];

@@ -5,6 +5,6 @@ export const PREVIEWS = [
   {"n":-3,"tmdb":238,"poster":"/bms8baOkgFhHSPEBDp4yflHlWb.jpg","focus":[40,41]},
   {"n":-4,"tmdb":4232,"poster":"/d83DisI7WnS2UsOTvJcp9lszuni.jpg","focus":[28,34]},
   {"n":-5,"tmdb":1317288,"poster":"/jAH9pv4gl9taAD7fRI0Pd9ebr2e.jpg","focus":[56,48]},
-  {"n":-6,"tmdb":9532,"poster":"/dkyeuyRe6bEOvuHOdxtZkLqIFiT.jpg","focus":[35,57]},
+  {"n":-6,"tmdb":22881,"poster":"/aUhkRNbri8R4ZJ6PLHaAQyZsI7z.jpg","focus":[35,57]},
   {"n":-7,"tmdb":166426,"poster":"/mZdWLMJ7XuMHblDEabP4aa7ZACS.jpg","focus":[66,26]}
 ];
