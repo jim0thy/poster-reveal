@@ -793,5 +793,10 @@ export const FILMS = [
   {"tmdb":559969,"title":"El Camino: A Breaking Bad Movie","year":2019,"poster":"/ePXuKdXZuJx8hHMNr2yM4jY2L7Z.jpg","lead":"Aaron Paul","director":"Vince Gilligan"},
   {"tmdb":23168,"title":"The Town","year":2010,"poster":"/3NIzyXkfylsjflRKSz8Fts3lXzm.jpg","lead":"Ben Affleck","director":"Ben Affleck"},
   {"tmdb":1212763,"title":"Evil Dead Burn","year":2026,"collection":1826734,"poster":"/uRxrNXQWkHoENm3nwVOZDYSCx2F.jpg","lead":"Souheila Yacoub","director":"Sébastien Vaniček"},
-  {"tmdb":1301421,"title":"The Sheep Detectives","year":2026,"poster":"/iKy5460GdsoknM8ppmGlJbKxAKa.jpg","lead":"Hugh Jackman","director":"Kyle Balda"}
+  {"tmdb":1301421,"title":"The Sheep Detectives","year":2026,"poster":"/iKy5460GdsoknM8ppmGlJbKxAKa.jpg","lead":"Hugh Jackman","director":"Kyle Balda"},
+  {"tmdb":792307,"title":"Poor Things","year":2023,"poster":"/kCGlIMHnOm8JPXq3rXM6c5wMxcT.jpg","lead":"Emma Stone","director":"Yorgos Lanthimos"},
+  {"tmdb":879,"title":"Hook","year":1991,"poster":"/a6rB1lGXoGms7gWxRfJneQmAjNV.jpg","lead":"Dustin Hoffman","director":"Steven Spielberg"},
+  {"tmdb":225574,"title":"Non-Stop","year":2014,"poster":"/Nkgaj3X0W2jHQ1TzHEgWFpN3kJ.jpg","lead":"Liam Neeson","director":"Jaume Collet-Serra"},
+  {"tmdb":22803,"title":"Law Abiding Citizen","year":2009,"poster":"/fcEXcip7v0O1ndV4VUdFqJSqbOg.jpg","lead":"Jamie Foxx","director":"F. Gary Gray"},
+  {"tmdb":1272837,"title":"28 Years Later: The Bone Temple","year":2026,"collection":1565,"poster":"/kK1BGkG3KAvWB0WMV1DfOx9yTMZ.jpg","lead":"Ralph Fiennes","director":"Nia DaCosta"}
 ];
