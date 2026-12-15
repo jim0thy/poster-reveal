@@ -89,13 +89,15 @@ function loadFullPoster() {
   full.decode?.().then(() => { img.src = full.src; }).catch(() => {});
 }
 
-// ---- strip, clues, guesses ----
+// ---- pips, clues, guesses ----
+// Guess results, in the design system's pip vocabulary (the same colours as the share grid).
+const PIP = { right: "correct", series: "near", wrong: "wrong", skip: "skipped" };
 function renderStrip(el) {
   el.replaceChildren();
   for (let i = 0; i < MAX_GUESSES; i++) {
     const g = game.guesses[i];
     const li = document.createElement("li");
-    li.className = `cell ${g ? g.result : "unused"}${!g && i === game.guesses.length && !game.finished ? " current" : ""}`;
+    li.className = `${g ? PIP[g.result] : "unused"}${!g && i === game.guesses.length && !game.finished ? " current" : ""}`;
     li.setAttribute("aria-label", g ? `Guess ${i + 1}: ${g.result === "skip" ? "skipped" : g.result}` : `Guess ${i + 1}: not used`);
     el.append(li);
   }
@@ -109,7 +111,7 @@ function renderClues() {
     const s = shown.find((x) => x.kind === c.kind);
     if (!s && !answer[c.kind]) continue;
     const li = document.createElement("li");
-    li.className = s ? "clue open" : "clue";
+    li.className = s ? "hint open" : "hint";
     li.innerHTML = `<span class="k"></span><span class="v"></span>`;
     li.querySelector(".k").textContent = c.label;
     li.querySelector(".v").textContent = s ? s.value : `after ${c.after} misses`;
@@ -145,7 +147,7 @@ function render() {
 function toast(text, cls = "") {
   const t = $("toast");
   t.textContent = text;
-  t.className = `toast ${cls}`;
+  t.className = `feedback ${cls}`;
 }
 
 // ---- guessing ----
@@ -163,7 +165,7 @@ function guess(text) {
   const left = MAX_GUESSES - game.guesses.length;
   if (result === "right") toast("");
   else if (game.finished) toast("");
-  else if (result === "series") toast("Right series, wrong film. Pulling back…", "warn");
+  else if (result === "series") toast("Right series, wrong film. Pulling back…", "near");
   else if (result === "skip") toast(`Skipped. ${left} ${left === 1 ? "guess" : "guesses"} left.`);
   else toast(`Not that one. ${left} ${left === 1 ? "guess" : "guesses"} left.`, "bad");
   if (result !== "right" && !game.finished) {
@@ -243,7 +245,7 @@ const filmUrl = (f) => `https://letterboxd.com/tmdb/${f.tmdb}/`;
 function renderResults() {
   $("results").hidden = false;
   const n = game.guesses.length;
-  $("verdict").textContent = game.solved ? (n === 1 ? "First take!" : `Got it in ${n}`) : "It was";
+  $("verdict").textContent = game.solved ? (n === 1 ? "First take." : `Got it in ${n}.`) : "Out of takes. It was this one.";
   $("verdict").className = `verdict ${game.solved ? "good" : "bad"}`;
   const a = $("film-title");
   a.textContent = answer.title;

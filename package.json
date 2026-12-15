@@ -9,6 +9,7 @@
     "test": "node --test test/*.test.mjs",
     "stamp": "node scripts/stamp.mjs",
     "fetch-posters": "node scripts/fetch-posters.mjs",
-    "build-puzzles": "node scripts/build-puzzles.mjs"
+    "build-puzzles": "node scripts/build-puzzles.mjs",
+    "sync-style": "node scripts/sync-style.mjs"
   }
 }
