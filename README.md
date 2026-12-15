@@ -49,3 +49,7 @@ npm test
 Behind an HTTPS proxy, run with `NODE_USE_ENV_PROXY=1`.
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+## Design
+
+The game uses the shared Auditorium design system ([specimen](https://jim0thy.com/ds/), [source](https://github.com/jim0thy/jim0thy.github.io/tree/master/ds)). `auditorium.css` is a copy of it; `npm run sync-style` updates the copy. Keep `style.css` to this game's own screen and wordmark moment.

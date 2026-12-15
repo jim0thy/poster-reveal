@@ -1,113 +1,34 @@
-/* Projection booth: a viewfinder in a dark room, a safelight-orange accent, and a strip
-   of film frames for the six guesses. Fonts match Cast Wall. */
-:root {
-  color-scheme: dark;
-  --room: #121115;
-  --room-deep: #0b0a0d;
-  --panel: #1c1b21;
-  --paper: #f4efe4;
-  --ink: #18161b;
-  --text: #f3f0ea;
-  --muted: #a39fa9;
-  --rule: #2d2b33;
-  --accent: #ff6a3d;       /* safelight */
-  --accent-hi: #ff8257;
-  --right: #6fcf8a;
-  --series: #f2c14e;
-  --wrong: #ff6f61;
-  --skip: #6b6872;
-  --title-font: "Oswald", "Arial Narrow", "Roboto Condensed", sans-serif-condensed, sans-serif;
-  --ui-font: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+/* Poster Reveal, on the Auditorium design system (auditorium.css, loaded first).
+   The poster is projected onto the silver screen: a 2:3 screen with a thin silver mat.
+   Only what's particular to this game lives here. */
+
+/* ---------- intro: the wordmark comes into focus, as the poster will ---------- */
+.wordmark .word { animation: focus-in 1.6s 0.2s both cubic-bezier(0.3, 0.7, 0.2, 1); }
+.wordmark .word + .word { animation-delay: 0.55s; }
+@keyframes focus-in {
+  from { filter: blur(14px); opacity: 0.35; transform: scale(1.06); transform-origin: left; }
+  to { filter: blur(0); opacity: 1; }
 }
 
-* { box-sizing: border-box; }
-html, body { margin: 0; }
-html { background: var(--room-deep); }
-body {
-  min-height: 100vh;
-  min-height: 100dvh;
-  background: radial-gradient(90% 50% at 50% 18%, #241d1d 0, var(--room) 60%, var(--room-deep) 100%);
-  color: var(--text);
-  font: 17px/1.5 var(--ui-font);
-  -webkit-font-smoothing: antialiased;
-}
-[hidden] { display: none !important; }
-button, input { font: inherit; }
-
-.app {
-  max-width: 520px;
-  margin: 0 auto;
-  padding: max(10px, env(safe-area-inset-top)) 16px 48px;
-}
-
-/* ---------- header ---------- */
-.top { display: flex; align-items: baseline; justify-content: space-between; padding: 8px 0 14px; }
-.logo { font-family: var(--title-font); font-weight: 700; font-size: 1.3rem; letter-spacing: 0.14em; color: var(--paper); }
-.logo em { font-style: normal; color: var(--accent); }
-.puzzle-label { color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
-body[data-screen="intro"] .top { display: none; }
-
-/* ---------- buttons ---------- */
-.btn {
-  border: 0;
-  border-radius: 10px;
-  padding: 13px 18px;
-  font-weight: 650;
-  font-size: 1.02rem;
-  cursor: pointer;
-  color: var(--text);
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.15s, transform 0.06s, box-shadow 0.15s;
-}
-.btn:active { transform: translateY(1px); }
-.btn.primary { background: var(--accent); color: var(--ink); }
-.btn.primary:hover { background: var(--accent-hi); }
-.btn.quiet { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--rule); }
-.btn.quiet:hover { color: var(--text); box-shadow: inset 0 0 0 1px var(--muted); }
-.btn.wide { width: 100%; }
-:is(.btn, a):focus-visible, input:focus-visible { outline: 3px solid var(--paper); outline-offset: 2px; }
-
-/* ---------- intro ---------- */
-.intro { padding-top: 28px; }
-.wordmark { margin: 0; display: grid; justify-items: start; gap: 2px; font-family: var(--title-font); font-weight: 700; line-height: 0.95; letter-spacing: 0.04em; }
-.wm-line { font-size: min(92px, calc((100vw - 32px) / 4.3)); }
-.wm-line.a { color: var(--paper); filter: blur(7px); opacity: 0.85; animation: focus-in 1.6s 0.2s both cubic-bezier(0.3, 0.7, 0.2, 1); }
-.wm-line.b { color: var(--accent); animation: slide 0.6s both cubic-bezier(0.2, 0.9, 0.3, 1.1); }
-@keyframes focus-in { from { filter: blur(14px); opacity: 0.4; transform: scale(1.08); transform-origin: left; } to { filter: blur(0); opacity: 1; } }
-@keyframes slide { from { transform: translateX(-10px); opacity: 0; } }
-.intro-title { font-size: 1.65rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; margin: 30px 0 14px; }
-.rules { margin: 0 0 24px; padding: 0; list-style: none; counter-reset: r; color: var(--muted); }
-.rules li { counter-increment: r; position: relative; padding-left: 34px; margin-bottom: 12px; }
-.rules li::before {
-  content: counter(r);
-  position: absolute; left: 0; top: 2px;
-  width: 22px; height: 22px; border-radius: 50%;
-  display: grid; place-items: center;
-  background: var(--accent); color: var(--ink);
-  font: 600 0.8rem/1 var(--title-font);
-}
-.rules strong { color: var(--text); font-weight: 600; }
-.preview-note { background: #2b1d17; color: var(--accent-hi); border-radius: 10px; padding: 12px 14px; margin: 0 0 18px; font-size: 0.95rem; }
-.new-daily { color: var(--muted); text-align: center; font-size: 0.9rem; margin: 14px 0 0; }
-.intro > .btn { width: 100%; }
-
-/* ---------- viewfinder ---------- */
+/* ---------- the screen ---------- */
 .viewfinder {
-  --w: min(100%, calc((100dvh - 330px) * 2 / 3), 360px);
-  position: relative;
+  /* As wide as the column allows, but short enough to leave room for the guess box. */
+  --w: min(100%, calc((100dvh - 330px) * 2 / 3), 380px);
   width: max(var(--w), 210px);
-  margin: 4px auto 0;
-  padding: 10px;
+  margin: 0 auto;
+  aspect-ratio: auto;
+  padding: 8px;
+  display: block;
+  place-items: normal; /* the screen centres its contents; the frame should fill it */
 }
 .frame {
   position: relative;
   aspect-ratio: 2 / 3;
   overflow: hidden;
-  border-radius: 4px;
-  background: #050506;
-  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(255 255 255 / 0.06);
+  border-radius: 2px;
+  background: var(--room-deep);
 }
-.frame::after { /* lens vignette */
+.frame::after { /* lens vignette, lifted once the film is named */
   content: "";
   position: absolute; inset: 0;
   background: radial-gradient(closest-side, transparent 70%, rgb(0 0 0 / 0.38));
@@ -127,142 +48,31 @@ body[data-screen="intro"] .top { display: none; }
 }
 .poster.ready { opacity: 1; }
 .viewfinder.animate .poster { transition: transform 1.3s cubic-bezier(0.45, 0, 0.15, 1), filter 1.3s cubic-bezier(0.45, 0, 0.15, 1), opacity 0.4s; }
-.poster-wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 0.9rem; }
-
-.corner { position: absolute; width: 22px; height: 22px; border: 2.5px solid var(--accent); pointer-events: none; transition: border-color 0.6s, opacity 0.6s; }
-.corner.tl { top: 0; left: 0; border-right: 0; border-bottom: 0; }
-.corner.tr { top: 0; right: 0; border-left: 0; border-bottom: 0; }
-.corner.bl { bottom: 0; left: 0; border-right: 0; border-top: 0; }
-.corner.br { bottom: 0; right: 0; border-left: 0; border-top: 0; }
-.viewfinder.done .corner { border-color: var(--rule); }
-.take {
-  position: absolute; left: 20px; top: 20px;
-  padding: 3px 8px 2px;
-  border-radius: 4px;
-  background: rgb(10 10 12 / 0.72);
-  color: var(--paper);
-  font: 600 0.78rem/1.2 var(--title-font);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  backdrop-filter: blur(4px);
-}
-.take::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 7px; vertical-align: 0.08em; animation: rec 1.4s infinite; }
-.viewfinder.done .take::before { animation: none; background: var(--muted); }
-@keyframes rec { 50% { opacity: 0.25; } }
-.viewfinder.shake { animation: shake 0.32s; }
-@keyframes shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
-
-/* ---------- film strip: one frame per guess ---------- */
-.strip {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 4px;
-  list-style: none;
-  margin: 12px auto 0;
-  padding: 7px 6px;
-  max-width: 300px;
-  background: #050506;
-  border-radius: 3px;
-  position: relative;
-}
-.strip::before, .strip::after {
-  content: ""; position: absolute; left: 4px; right: 4px; height: 6px;
-  background: radial-gradient(circle at 4.5px 3px, #2a272e 1.8px, transparent 2.3px) 0 0 / 9px 6px repeat-x;
-}
-.strip::before { top: 0; }
-.strip::after { bottom: 0; }
-.cell { height: 16px; border-radius: 2px; background: #26242b; margin: 4px 0; transition: background-color 0.3s; }
-.cell.current { background: #3a363f; box-shadow: inset 0 0 0 1.5px var(--accent); }
-.cell.right { background: var(--right); }
-.cell.series { background: var(--series); }
-.cell.wrong { background: var(--wrong); }
-.cell.skip { background: var(--skip); }
-
-/* ---------- clues ---------- */
-.clues { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.clue { border-radius: 8px; padding: 7px 10px; box-shadow: inset 0 0 0 1px var(--rule); line-height: 1.25; min-width: 0; }
-.clue .k { display: block; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.clue .v { display: block; color: #6f6b76; font-size: 0.9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.clue.open { background: var(--panel); box-shadow: inset 0 0 0 1px #3a3640; animation: pop 0.4s both; }
-.clue.open .v { color: var(--text); font-weight: 650; font-size: 1rem; }
-@keyframes pop { from { transform: scale(0.96); opacity: 0.4; } }
+.poster-wait { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; color: var(--dusk); font-size: var(--t-note); }
 
 /* ---------- guessing ---------- */
-.guess-form { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; margin-top: 14px; }
-.guess-form input {
-  width: 100%;
-  min-width: 0;
-  padding: 12px 12px;
-  border-radius: 10px;
-  border: 0;
-  background: var(--room-deep);
-  color: var(--text);
-  box-shadow: inset 0 0 0 1.5px var(--rule);
-}
-.guess-form input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
-.field { position: relative; min-width: 0; }
-.suggest {
-  position: absolute;
-  z-index: 5;
-  left: 0;
-  right: -150px; /* run under the buttons, so long titles fit on a phone */
-  bottom: calc(100% + 4px); /* open upwards: the keyboard is below on a phone */
-  margin: 0;
-  padding: 4px;
-  list-style: none;
-  background: #26242c;
-  border-radius: 10px;
-  box-shadow: 0 0 0 1px var(--rule), 0 -14px 30px -8px rgb(0 0 0 / 0.7);
-}
-.suggest li { padding: 9px 10px; border-radius: 7px; cursor: pointer; line-height: 1.25; }
-.suggest li:hover, .suggest li[aria-selected="true"] { background: #38353f; }
-.suggest .y { color: var(--muted); font-size: 0.88rem; margin-left: 4px; }
+.hints { margin-top: 16px; }
+.guess { margin-top: 12px; }
+/* Let suggestions run under the buttons, so long titles fit on a phone. */
+.guess .suggest { right: -150px; }
+@media (max-width: 360px) { .guess .suggest { right: 0; } }
 
-.toast { min-height: 1.5em; margin: 10px 2px 0; text-align: center; color: var(--muted); font-weight: 600; font-size: 0.95rem; }
-.toast.bad { color: var(--wrong); }
-.toast.warn { color: var(--series); }
-
-.guess-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
-.guess-list li { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 8px; background: var(--panel); font-size: 0.95rem; }
-.guess-list .n { font: 600 0.8rem/1 var(--title-font); color: var(--muted); }
+.guess-list { list-style: none; margin: 4px 0 0; padding: 0; }
+.guess-list li {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  gap: 10px;
+  align-items: baseline;
+  padding: 9px 2px;
+  border-bottom: 1px solid var(--rule);
+}
+.guess-list .n { font-family: var(--screen-font); font-weight: 700; color: var(--dusk); }
 .guess-list .t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.guess-list .wrong .t { text-decoration: line-through; text-decoration-color: var(--wrong); text-decoration-thickness: 2px; }
-.guess-list .skip .t { color: var(--muted); font-style: italic; }
-.guess-list .note { color: var(--series); font-size: 0.82rem; font-weight: 600; }
-.guess-list .series { box-shadow: inset 3px 0 0 var(--series); }
-.guess-list .wrong { box-shadow: inset 3px 0 0 var(--wrong); }
+.guess-list .wrong .t { text-decoration: line-through; text-decoration-color: var(--bad); text-decoration-thickness: 2px; }
+.guess-list .skip .t { color: var(--dusk); }
+.guess-list .note { color: var(--near); font-size: 0.85rem; font-weight: 600; }
 
 /* ---------- results ---------- */
-.results { margin: 16px 0 8px; animation: rise 0.6s 0.5s both cubic-bezier(0.2, 0.8, 0.2, 1); }
-@keyframes rise { from { transform: translateY(10px); opacity: 0; } }
-.reveal { display: grid; grid-template-columns: 1fr 74px; gap: 14px; align-items: center; padding: 14px; border-radius: 12px; background: var(--panel); }
-.reveal p { margin: 0; }
-.verdict { font-weight: 700; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
-.verdict.good { color: var(--right); }
-.verdict.bad { color: var(--wrong); }
-.film { margin-top: 2px !important; line-height: 1.2; }
-.film .title { color: var(--text); font: 700 1.45rem/1.15 var(--title-font); letter-spacing: 0.01em; text-decoration: none; }
-.film .title:hover { text-decoration: underline; text-underline-offset: 3px; }
-.film .year { color: var(--muted); white-space: nowrap; }
-.credits { color: var(--muted); font-size: 0.88rem; margin-top: 6px !important; }
-.thumb { display: block; width: 74px; aspect-ratio: 2 / 3; border-radius: 4px; overflow: hidden; background: var(--room-deep); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08); }
-.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
-
-.scorecard { display: grid; justify-items: center; margin: 16px 0 14px; }
-.score { margin: 0; font: 700 clamp(2.8rem, 14vw, 3.8rem)/1 var(--title-font); letter-spacing: 0.02em; }
-.score .out-of { font-size: 0.5em; color: var(--muted); margin-left: 3px; }
-.share-msg { min-height: 1.4em; margin: 10px 0 0; color: var(--muted); font-size: 0.9rem; text-align: center; white-space: pre-line; }
-.next { color: var(--muted); margin: 16px 0 0; text-align: center; }
-.next span { color: var(--text); }
-.credit { color: #75717c; font-size: 0.78rem; text-align: center; margin: 18px auto 0; max-width: 42ch; }
-.credit a { color: inherit; }
-
-@media (max-width: 360px) {
-  .guess-form { grid-template-columns: 1fr auto; }
-  .guess-form #skip-btn { grid-column: 1 / -1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .wm-line.a { filter: none; opacity: 1; }
-}
+.results { margin-top: 18px; }
+.results .result-list { margin-bottom: 18px; }
+.results .result-list .film { margin-top: 0; }
