@@ -3,7 +3,7 @@
    Only what's particular to this game lives here. */
 
 /* Written by scripts/stamp.mjs: main.js checks it to spot a stale cached copy of this file. */
-:root { --release: "b5af4257f9"; }
+:root { --release: "dfa4c5669c"; }
 
 /* ---------- intro: the wordmark comes into focus, as the poster will ---------- */
 .wordmark .word { animation: focus-in 1.6s 0.2s both cubic-bezier(0.3, 0.7, 0.2, 1); }

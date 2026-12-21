@@ -798,5 +798,6 @@ export const FILMS = [
   {"tmdb":879,"title":"Hook","year":1991,"poster":"/a6rB1lGXoGms7gWxRfJneQmAjNV.jpg","lead":"Dustin Hoffman","director":"Steven Spielberg"},
   {"tmdb":225574,"title":"Non-Stop","year":2014,"poster":"/Nkgaj3X0W2jHQ1TzHEgWFpN3kJ.jpg","lead":"Liam Neeson","director":"Jaume Collet-Serra"},
   {"tmdb":22803,"title":"Law Abiding Citizen","year":2009,"poster":"/fcEXcip7v0O1ndV4VUdFqJSqbOg.jpg","lead":"Jamie Foxx","director":"F. Gary Gray"},
-  {"tmdb":1272837,"title":"28 Years Later: The Bone Temple","year":2026,"collection":1565,"poster":"/kK1BGkG3KAvWB0WMV1DfOx9yTMZ.jpg","lead":"Ralph Fiennes","director":"Nia DaCosta"}
+  {"tmdb":1272837,"title":"28 Years Later: The Bone Temple","year":2026,"collection":1565,"poster":"/kK1BGkG3KAvWB0WMV1DfOx9yTMZ.jpg","lead":"Ralph Fiennes","director":"Nia DaCosta"},
+  {"tmdb":503919,"title":"The Lighthouse","year":2019,"poster":"/dwXmOYJVM1VIkkSXHY5zYSaLJLC.jpg","lead":"Robert Pattinson","director":"Robert Eggers"}
 ];
