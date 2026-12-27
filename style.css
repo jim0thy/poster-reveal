@@ -3,13 +3,14 @@
    Only what's particular to this game lives here. */
 
 /* Written by scripts/stamp.mjs: main.js checks it to spot a stale cached copy of this file. */
-:root { --release: "dfa4c5669c"; }
+:root { --release: "7a02bf4a30"; }
 
 /* ---------- intro: the wordmark comes into focus, as the poster will ---------- */
 .wordmark .word { animation: focus-in 1.6s 0.2s both cubic-bezier(0.3, 0.7, 0.2, 1); }
 .wordmark .word + .word { animation-delay: 0.55s; }
+/* Any bigger and the word is wider than a phone, and the page slides sideways. */
 @keyframes focus-in {
-  from { filter: blur(14px); opacity: 0.35; transform: scale(1.06); transform-origin: left; }
+  from { filter: blur(14px); opacity: 0.35; transform: scale(1.04); transform-origin: left; }
   to { filter: blur(0); opacity: 1; }
 }
 
