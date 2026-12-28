@@ -203,3 +203,13 @@ test("six guesses, seven looks", () => {
   assert.equal(MAX_GUESSES, 6);
   assert.equal(STAGES.length, MAX_GUESSES + 1);
 });
+
+test("suggestions: British and American spellings find the same film, even half typed", () => {
+  const list = [{ tmdb: 1, title: "The Color Purple", year: 1985 }, { tmdb: 2, title: "The Favourite", year: 2018 }, { tmdb: 3, title: "The Equalizer", year: 2014 }];
+  for (const q of ["the colo", "the colou", "the colour", "the colour pur", "the color pur"]) assert.deepEqual(suggestFilms(q, list).map((s) => s.title), ["The Color Purple"], q);
+  assert.equal(suggestFilms("the favorite", list)[0].title, "The Favourite");
+  assert.equal(suggestFilms("the equaliser", list)[0].title, "The Equalizer");
+  const totoro = FILMS.find((f) => f.tmdb === 8392);
+  assert.equal(totoro.title, "My Neighbour Totoro");
+  assert.equal(suggestFilms("my neighbour", FILMS)[0].title, "My Neighbour Totoro");
+});
