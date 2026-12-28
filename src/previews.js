@@ -5,6 +5,6 @@ export const PREVIEWS = [
   {"n":-3,"tmdb":238,"poster":"/bms8baOkgFhHSPEBDp4yflHlWb.jpg","focus":[40,41]},
   {"n":-4,"tmdb":487558,"poster":"/4n2UWQtftK3iiEIfg7HYSbJm7d.jpg","focus":[28,34]},
   {"n":-5,"tmdb":604079,"poster":"/qtT4PsR1HFwetwuWmLRImONHtuh.jpg","focus":[56,48]},
-  {"n":-6,"tmdb":373571,"poster":"/82wLPfiO1T4hhcN0jLWkXEQopQb.jpg","focus":[35,57]},
-  {"n":-7,"tmdb":399055,"poster":"/25NNUyqiYLNzEc5PIX8FK0juEaB.jpg","focus":[66,26]}
+  {"n":-6,"tmdb":334533,"poster":"/tY2EEFvSrzZTd7k556o3qhwKj6I.jpg","focus":[35,57]},
+  {"n":-7,"tmdb":166426,"poster":"/mZdWLMJ7XuMHblDEabP4aa7ZACS.jpg","focus":[66,26]}
 ];

@@ -38,5 +38,12 @@ export const PUZZLES = [
   {"n":33,"tmdb":935,"poster":"/1DTOS6uPAhmeGu7gSPlJfBfHeyW.jpg","focus":[30,39]},
   {"n":34,"tmdb":767,"poster":"/y1KGhh8JcIUzhyDf2SwaEtcBHME.jpg","focus":[70,52]},
   {"n":35,"tmdb":9741,"poster":"/7Cu6iTKSVOydRTvrlMxy7MKJWXx.jpg","focus":[71,26]},
-  {"n":36,"tmdb":2649,"poster":"/5RUviiuE7B1fKkkyENYExG4nXLK.jpg","focus":[59,33]}
+  {"n":36,"tmdb":2649,"poster":"/5RUviiuE7B1fKkkyENYExG4nXLK.jpg","focus":[59,33]},
+  {"n":37,"tmdb":116745,"poster":"/8awYZ3OUjkbBB1A7TCihB01VcG1.jpg","focus":[58,43]},
+  {"n":38,"tmdb":38757,"poster":"/e9pxvlO20YOhFgxS0fCB9iV7Pmp.jpg","focus":[52,44]},
+  {"n":39,"tmdb":1726,"poster":"/jFIAI6kSPHLo4qbyjDW7igioI6I.jpg","focus":[39,35]},
+  {"n":40,"tmdb":84892,"poster":"/uCidMjdcwu7U9suCsJ9b91ocNmf.jpg","focus":[63,25]},
+  {"n":41,"tmdb":541671,"poster":"/8NsqDXtXLZk6KJ1dTNWeEosD4lu.jpg","focus":[56,52]},
+  {"n":42,"tmdb":616,"poster":"/anmMxJ8LK5fkS4s5kSduThxK41D.jpg","focus":[63,34]},
+  {"n":43,"tmdb":1265609,"poster":"/sNcd70Q6sEBnF3YEd3kC9jIUO5E.jpg","focus":[49,26]}
 ];
